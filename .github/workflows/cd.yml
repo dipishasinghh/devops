@@ -100,4 +100,3 @@ jobs:
         run: |
           sleep 5
           curl --fail http://localhost:5000
-x
