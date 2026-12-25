@@ -21,7 +21,6 @@ on:
           - production
 
 jobs:
-
   test:
     name: Test Application
     runs-on: ubuntu-latest
@@ -53,6 +52,9 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+
+      - name: Set Up QEMU
+        uses: docker/setup-qemu-action@v3
 
       - name: Set Up Docker Buildx
         uses: docker/setup-buildx-action@v3
