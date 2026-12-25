@@ -23,8 +23,7 @@ on:
 jobs:
   test:
     name: Run Python Tests
-    runs-on: ubuntu-latest
-
+    runs-on: self-hosted
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -87,11 +86,11 @@ jobs:
         run: |
           docker run -d \
             --restart unless-stopped \
-            -p 5000:5000 \
+            -p 5001:5000 \
             --name devops-container \
             ${{ secrets.DOCKER_USERNAME }}/devops-project:${{ github.sha }}
 
       - name: Verify Deployment
         run: |
           sleep 5
-          curl --fail http://localhost:5000
+          curl --fail http://localhost:5001
