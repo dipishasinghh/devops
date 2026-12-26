@@ -1,0 +1,31 @@
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ secrets.DOCKER_USERNAME }}/devops-app:latest
+            ${{ secrets.DOCKER_USERNAME }}/devops-app:${{ github.sha }}
+
+  deploy:
+    name: Deploy Application
+    runs-on: self-hosted
+    needs: build
+    if: github.event_name != 'pull_request'
+
+    steps:
+      - name: Pull Docker Image
+        run: docker pull ${{ secrets.DOCKER_USERNAME }}/devops-app:${{ github.sha }}
+
+      - name: Stop Previous Container
+        run: |
+          docker stop devops-container || true
+          docker rm devops-container || true
+
+      - name: Deploy Application
+        run: |
+k
+
+

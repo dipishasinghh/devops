@@ -1,0 +1,14 @@
+services:
+  backend:
+    build: ./backend
+    container_name: connect-backend
+    expose:
+      - "5000"
+
+  frontend:
+    build: ./frontend
+    container_name: connect-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
