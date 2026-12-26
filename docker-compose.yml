@@ -1,9 +1,4 @@
 services:
-  backend:
-    build: ./backend
-    container_name: connect-backend
-    expose:
-      - "5000"
 
   frontend:
     build: ./frontend
@@ -12,3 +7,37 @@ services:
       - "8080:80"
     depends_on:
       - backend
+
+  backend:
+    build: ./backend
+    container_name: connect-backend
+    expose:
+      - "5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: connectdb
+      DB_USER: connectuser
+      DB_PASSWORD: connectpass
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: connect-database
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: connectdb
+      POSTGRES_USER: connectuser
+      POSTGRES_PASSWORD: connectpass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U connectuser -d connectdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

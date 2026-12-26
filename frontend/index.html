@@ -1,20 +1,47 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Connect App</title>
+    <title>Connect Application</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
+
         <h1>Connect Application</h1>
-        <p>Frontend and Backend Docker Integration</p>
+        <p>Frontend + Backend + Database</p>
 
-        <button onclick="checkBackend()">Check Backend</button>
+        <button onclick="checkBackend()">
+            Check Backend
+        </button>
 
-        <h3 id="result">Waiting for backend...</h3>
+        <h3 id="result">Waiting...</h3>
+
+        <hr>
+
+        <h2>Save a Message</h2>
+
+        <input
+            type="text"
+            id="message"
+            placeholder="Enter your message"
+        >
+
+        <button onclick="saveMessage()">
+            Save Message
+        </button>
+
+        <h3>Saved Messages</h3>
+
+        <button onclick="loadMessages()">
+            View Messages
+        </button>
+
+        <ul id="messages"></ul>
+
     </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>
