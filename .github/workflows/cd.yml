@@ -90,14 +90,19 @@ jobs:
           docker stop devops-container || true
           docker rm devops-container || true
 
-      - name: Deploy Application
-        run: |
-          docker run -d \
-            --restart unless-stopped \
-            -p 5001:5000 \
-            --name devops-container \
-            ${{ secrets.DOCKER_USERNAME }}/devops-app:${{ github.sha }}
-
+- name: Deploy Application
+  run: |
+    docker run -d \
+      --restart unless-stopped \
+      --network devops_default \
+      -p 5001:5000 \
+      --name devops-container \
+      -e DB_HOST=devops-database \
+      -e DB_PORT=5432 \
+      -e DB_NAME=devopsdb \
+      -e DB_USER=devopsuser \
+      -e DB_PASSWORD=devopspass \
+      ${{ secrets.DOCKER_USERNAME }}/devops-app:${{ github.sha }}
       - name: Verify Deployment
         run: |
           sleep 5
